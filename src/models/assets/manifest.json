@@ -1,0 +1,79 @@
+
+{
+  "schema_version": 1,
+  "manifest_version": "1.0.0",
+
+  "models": {
+    "base_model_v1": {
+      "id": "base_model_v1",
+      "name": "My Base Model",
+      "type": "base",
+      "version": "1.0.0",
+      "format": "gguf",
+      "filename": "base_model.gguf",
+      "download": {
+        "url": "https://huggingface.co/USERNAME/REPO/resolve/main/base_model.gguf",
+        "size_bytes": 0,
+        "sha256": "REPLACE_WITH_SHA256"
+      },
+      "runtime": {
+        "engine": "llama.cpp",
+        "context_length": 4096
+      }
+    },
+
+    "summarization_v1": {
+      "id": "summarization_v1",
+      "name": "Summarization Adapter",
+      "type": "adapter",
+      "version": "1.0.0",
+
+      "format": "gguf",
+      "filename": "summarization.gguf",
+
+      "download": {
+        "url": "https://huggingface.co/USERNAME/REPO/resolve/main/summarization.gguf",
+        "size_bytes": 0,
+        "sha256": "REPLACE_WITH_SHA256"
+      },
+
+      "compatibility": {
+        "base_model_id": "base_model_v1",
+        "base_model_version": "1.0.0"
+      }
+    },
+
+    "extraction_v1": {
+      "id": "extraction_v1",
+      "name": "Text Extraction Adapter",
+      "type": "adapter",
+      "version": "1.0.0",
+
+      "format": "gguf",
+      "filename": "extraction.gguf",
+
+      "download": {
+        "url": "https://huggingface.co/USERNAME/REPO/resolve/main/extraction.gguf",
+        "size_bytes": 0,
+        "sha256": "REPLACE_WITH_SHA256"
+      },
+
+      "compatibility": {
+        "base_model_id": "base_model_v1",
+        "base_model_version": "1.0.0"
+      }
+    }
+  },
+
+  "tasks": {
+    "summarization": {
+      "base_model": "base_model_v1",
+      "adapter": "summarization_v1"
+    },
+
+    "text_extraction": {
+      "base_model": "base_model_v1",
+      "adapter": "extraction_v1"
+    }
+  }
+}
