@@ -5,6 +5,7 @@ import okhttp3.Request
 import utils.onError
 import utils.onSuccess
 import utils.Storage, MODEL_DIR
+import utils.Event
 
 suspend class Downloader(private val context:Context){
     init{
@@ -32,7 +33,7 @@ suspend class Downloader(private val context:Context){
                 call:Call,
                 e:IOException
             ){
-                onError(e.message?)
+                withContext(Dispatchers.Main).onError(e.message?, Event.FAILED)
             }
             
             override fun onResponse(
@@ -43,7 +44,7 @@ suspend class Downloader(private val context:Context){
                     if(it.successful){
                         val body = it.body?
                         if(blob == null or !blob){
-                            onError()
+                            withContext(Dispatchers.Main).onError(Event.FAILED)
                         }
                         val totalbyte = body.contentLength()
                         val blob = body.byteStream()
@@ -67,7 +68,7 @@ suspend class Downloader(private val context:Context){
                     }
                 }
             }
-            onSuccess()
+            withContext(Dispatchers.Main)onSuccess("Download Successful")
         })
     }
 }

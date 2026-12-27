@@ -8,21 +8,21 @@ import java.io.FileOutputStream
 import java.io.FilInputStream
 import java.io.IOException
 
-class Registry{
-    fun checkIfExists(id:List<String>)-> bool{
+suspend class Registry{
+    fun checkIfExists(id:String)-> bool{
         val blob
         if(REGISTRY_PARENT.exists()){
             val file = File(REGISTRY_PARENT, "installedModel.jsonl")
-            if (file){
+            if (file.exists()){
                 blob = file.readText()
             }
             else{return false}
         }
-        for b in blob{
-            if (!id.all{i-> i == b["model_id"]}){
-                return false
+        for (b in blob){
+            if (b["model_id"].contains(id)){
+                return true
             }
-            else {return true}
+            else {return false}
         }
         else{return false}
     }

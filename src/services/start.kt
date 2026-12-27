@@ -8,8 +8,11 @@ import utils.TrackedFile, Disk, mime, TrackedFilesList,
 TrackedDisksList, Tracked
 
 fun start()->Tracked{
-    val disks = getDisks()
-    val files = getFiles(disks)
+    val scope = CoroutineScope(Dispatchers.IO)
+    val d = scope.async{getDisks()}
+    val disks = d.await()
+    val f = scope.async{getFiles(disks)}
+    val files = f.await()
     val tracked = Tracked(
         files=files,
         disks=disks,

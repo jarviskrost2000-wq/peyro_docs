@@ -20,3 +20,15 @@ data class Tracked{
     files:List<TrackedFile>,
     disks:List<Disk>
 }
+
+data class task{
+    id:String,
+    version:String,
+    url:String,
+    name:String
+}
+
+enum class Event{
+    UNSUPPORTED,
+    FAILED,
+}
